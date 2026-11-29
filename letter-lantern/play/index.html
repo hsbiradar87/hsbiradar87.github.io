@@ -119,10 +119,33 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:left .2s,background .2s}
 .switch[aria-checked="true"]{background:#ffb84d44}
 .switch[aria-checked="true"]::after{left:23px;background:var(--amber)}
+/* how to play */
+#howto{padding:18px 18px 16px;gap:8px;align-items:center;overflow-y:auto}
+.flow{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;max-width:330px}
+.fstep{width:100%;box-sizing:border-box;border:1px solid var(--line);background:#ffffff0c;border-radius:16px;padding:9px 12px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);animation:fin .45s forwards}
+.fstep b{font-family:var(--display);font-weight:600;font-size:16px}
+.fstep .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#2a1600;display:grid;place-items:center;font-weight:700;font-family:var(--display)}
+.fstep small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.fstep.goal{border-color:var(--amber);background:#ffb84d1c}
+.farrow{color:var(--glow);font-size:13px;opacity:0;animation:fin .45s forwards;display:flex;align-items:center;gap:6px}
+.fq{display:flex;gap:8px;width:100%;align-items:stretch}
+.fq .fstep{flex:1}
+.fq .no{border-style:dashed;flex:.9}
+.tiles{display:inline-flex;gap:3px;margin-left:2px}
+.tiles i{font-style:normal;font-family:var(--display);font-weight:600;width:22px;height:26px;border-radius:6px;background:#ffffff14;display:grid;place-items:center;font-size:15px}
+.tiles i.hot{background:var(--amber);color:#2a1600}
+@keyframes fin{to{opacity:1;transform:none}}
+/* coach */
+.coach{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:88%;box-sizing:border-box;background:#1d2360f2;border:1px solid var(--amber);border-radius:16px;padding:10px 12px 10px 34px;font-size:14px;line-height:1.4;z-index:3;box-shadow:0 6px 24px #0008}
+.coach::before{content:"";position:absolute;left:12px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px 5px #ffd98a88}
+.coach button{margin-top:8px}
+.dial.guide{border-color:var(--glow);border-width:2px;animation:nudge 1.2s ease-in-out infinite}
+body.kbmode .dial.guide::after{content:none}
+.dial.guide::after{content:"↕";position:absolute;right:6px;top:4px;color:var(--glow);font-size:16px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:opacity .2s!important}}
 </style>
 
-<p class="note">Clickable mockup of Letter Lantern (not the real app). Flick a letter up or down to change it, or switch on the classic keyboard from the gear on the home screen. Emoji stand in for the OpenMoji pictures.</p>
+<p class="note">Clickable mockup of Letter Lantern (not the real app). New players see a how-to-play chart and a guided first puzzle. Tap a letter in the word, then a key. Prefer spinning? Turn on spin dials from the gear on the home screen.</p>
 <div class="phone" id="phone">
   <canvas class="stars" id="stars"></canvas>
 
@@ -137,9 +160,27 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
     <button class="pill" id="ageSkip" style="background:none;border:0;color:var(--mute)">Skip</button>
   </section>
 
+  <!-- HOW TO PLAY -->
+  <section class="screen" id="howto" aria-label="How to play">
+    <h2 style="font-size:24px">How to play</h2>
+    <div class="flow" id="flow">
+      <div class="fstep" style="animation-delay:.1s"><span class="n">1</span><div><b>Start with a word</b> <span class="tiles"><i>C</i><i>A</i><i>T</i></span><small>Your goal word glows at the top: DOG</small></div></div>
+      <div class="farrow" style="animation-delay:.5s">↓ tap ONE letter, then type a new one</div>
+      <div class="fq">
+        <div class="fstep" style="animation-delay:.8s"><span class="n">2</span><div><b>Real word?</b> <span class="tiles"><i>C</i><i class="hot">O</i><i>T</i></span><small>Yes! It lights up and the picture changes 🛏️</small></div></div>
+        <div class="fstep no" style="animation-delay:1.1s"><div><b>Not a word?</b><small>The letter wiggles. Just try another letter, no penalty ↺</small></div></div>
+      </div>
+      <div class="farrow" style="animation-delay:1.4s">↓ change one letter each time</div>
+      <div class="fstep" style="animation-delay:1.7s"><span class="n">3</span><div><b>Keep going</b> <span class="tiles"><i class="hot">D</i><i>O</i><i>T</i></span><small>Every step must be a real word</small></div></div>
+      <div class="farrow" style="animation-delay:2s">↓ reach the goal</div>
+      <div class="fstep goal" style="animation-delay:2.3s"><span class="n">4</span><div><b>Lantern lit!</b> <span class="tiles"><i>D</i><i>O</i><i class="hot">G</i></span><small>Fewer steps make a brighter lantern. Stuck? Tap Nudge for a hint.</small></div></div>
+    </div>
+    <button class="cta" id="howGo">Let's play!</button>
+  </section>
+
   <!-- SKY -->
   <section class="screen" id="sky" aria-label="Lantern Sky">
-    <div class="top"><span class="t" id="bandLabel">Kids</span><h2 style="font-size:20px">Lantern Sky</h2><button class="pill" id="gear" aria-label="Settings">⚙</button></div>
+    <div class="top"><span class="t" id="bandLabel">Kids</span><h2 style="font-size:20px">Lantern Sky</h2><span style="display:flex;gap:6px"><button class="pill" id="helpBtn" aria-label="How to play">?</button><button class="pill" id="gear" aria-label="Settings">⚙</button></span></div>
     <div class="sky" id="skyField"></div>
     <div class="hint">Good evening! Today's lantern is waiting in the middle. Tap a cluster of lanterns to visit a world.</div>
   </section>
@@ -156,7 +197,7 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
   <section class="screen" id="puzzle" aria-label="Puzzle">
     <div class="top"><button class="pill" id="pBack" aria-label="Zoom out">‹</button><span class="t" id="steps">Steps 0 · par 3</span><button class="pill" id="sparkBtn">✦ <span id="sparks">3</span></button></div>
     <div class="target" id="target"><div class="pic" id="tPic"></div><div><div class="lab">Light the way to</div><div class="w" id="tWord"></div></div></div>
-    <div class="path" id="path"><div class="meaning" id="meaning">Tap a stone to hear it</div></div>
+    <div class="path" id="path"><div class="meaning" id="meaning">Tap a stone to hear it</div><div class="coach" id="coach" hidden><span id="coachText"></span><div><button class="pill" id="coachBtn" hidden>Show me (free)</button></div></div></div>
     <div class="picture" id="picture"></div>
     <div class="dials" id="dials"></div>
     <div class="kb" id="kb"></div>
@@ -173,7 +214,7 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
 
   <div class="settings" id="sheet" aria-label="Get sparks">
     <div class="row"><strong style="font-family:var(--display);font-size:18px">Out of sparks</strong><button class="pill" id="closeSheet">Close</button></div>
-    <p style="margin:0;color:var(--mute);font-size:14px;line-height:1.5">Sparks pay for hints. You get 3 free every day, +1 for each bright lantern and +2 for a gold one.</p>
+    <p style="margin:0;color:var(--mute);font-size:14px;line-height:1.5" id="sheetText">Sparks pay for hints. You get 3 free every day, +1 for each bright lantern and +2 for a gold one.</p>
     <button class="cta" id="watchAd">Watch a short ad for 2 sparks</button>
     <p id="kidSheet" style="margin:0;font-size:13px;color:var(--mute)" hidden>Kids mode has no video ads. Light a bright lantern to earn a spark, or come back tomorrow for 3 free ones.</p>
   </div>
@@ -184,7 +225,7 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
   <div class="settings" id="settings" aria-label="Settings">
     <div class="row"><strong style="font-family:var(--display);font-size:18px">Settings</strong><button class="pill" id="closeSet">Done</button></div>
     <div class="row"><span>Warmth (target glows as you get close)</span><button class="switch" id="swWarm" role="switch" aria-checked="true" aria-label="Warmth"></button></div>
-    <div class="row"><span>Classic keyboard</span><button class="switch" id="swKb" role="switch" aria-checked="false" aria-label="Classic keyboard"></button></div>
+    <div class="row"><span>Spin dials instead of the keyboard</span><button class="switch" id="swKb" role="switch" aria-checked="false" aria-label="Spin dials instead of the keyboard"></button></div>
     <div class="row"><span>Remove all ads, one time</span><button class="pill" id="removeAds">US$0.99</button></div>
     <div class="row"><span>Sound</span><button class="switch" id="swSnd" role="switch" aria-checked="true" aria-label="Sound"></button></div>
     <div class="row" style="font-size:13px;line-height:1.45;color:var(--mute)"><span>Made with care in India by Muttu. Pictures from OpenMoji (CC BY-SA 4.0). Works offline.</span></div>
@@ -218,7 +259,7 @@ Object.keys(D).forEach(k=>{if(!D[k])delete D[k]});
 const isWord=w=>!!D[w];
 const PUZ=[{s:"CAT",t:"DOG",par:3},{s:"HOT",t:"PIG",par:3},{s:"BAT",t:"BUG",par:2},{s:"SUN",t:"FAT",par:3},{s:"MAP",t:"CUB",par:3},{s:"TOP",t:"HUG",par:3}];
 const DAILY={s:"PIN",t:"COT",par:3,daily:true};
-let band="kid", warm=true, kbMode=false;
+let band="kid", warm=true, kbMode=true;
 let solved={}; // idx -> "lit"|"gold"
 let P=null, chain=[], cur=[], active=-1, kbSel=-1, sparks=3, solvedFlag=false;
 
@@ -244,9 +285,12 @@ wheel.innerHTML='<div class="pad"></div><div data-y="">—</div>'+years.map(y=>`
 let picked="";
 wheel.addEventListener("scroll",()=>{const items=[...wheel.querySelectorAll("[data-y]")];const mid=wheel.scrollTop+90;let best=items[0];items.forEach(i=>{if(Math.abs(i.offsetTop+22-mid)<Math.abs(best.offsetTop+22-mid))best=i});items.forEach(i=>i.classList.toggle("sel",i===best));picked=best.dataset.y;$("#ageGo").disabled=!picked});
 wheel.querySelector("[data-y='']").classList.add("sel");
-function enter(y){band=(y&&2026-+y>=13)?"adult":"kid";$("#bandLabel").textContent=band==="adult"?"Adult":"Kids";
+function enter(y){band=(y&&2026-+y>=13)?"adult":"kid";setSparks(band==="kid"?10:3);hintLabels();$("#sheetText").textContent=band==="kid"?"Sparks pay for Reveal (Nudge is free). You get 10 free every day and +1 for every lantern you light.":"Sparks pay for hints. You get 3 free every day, +1 for each bright lantern and +2 for a gold one.";$("#bandLabel").textContent=band==="adult"?"Adult":"Kids";
   $("#watchAd").hidden=band!=="adult";$("#bannerKind").textContent=band==="kid"?"child-safe, non-personalized":"sample";$("#kidSheet").hidden=band==="adult";$("#setNote").textContent=band==="kid"?"Kids mode: the real app puts this panel behind a parent gate.":"Adult mode: all 26 letters on each dial.";
-  renderSky();show("sky","in")}
+  renderSky();show("howto","in")}
+let tutDone=false,howFrom="start";
+$("#howGo").onclick=()=>{if(howFrom==="start"&&!tutDone){startPuzzle({...PUZ[0],idx:0,tut:true})}else show("sky","out")};
+$("#helpBtn").onclick=()=>{howFrom="help";const f=$("#flow");const c=f.innerHTML;f.innerHTML="";f.innerHTML=c;show("howto","in")};
 $("#ageGo").onclick=()=>enter(picked);$("#ageSkip").onclick=()=>enter("");
 
 // SKY
@@ -273,7 +317,17 @@ function startPuzzle(p){P=p;chain=[p.s];cur=[...p.s];active=-1;kbSel=-1;solvedFl
   $("#tWord").textContent=p.t;$("#tPic").textContent=D[p.t][0];$("#pBack").textContent=p.daily?"‹ Sky":"‹ Trail";
   $("#pBack").onclick=()=>show(p.daily?"sky":"world","out");
   $("#kb").classList.toggle("on",kbMode);$("#mode").textContent=kbMode?"Tap a letter, then a key":"Flick a dial up or down";
-  setPicture(p.s,true);renderPath();renderDials();updateWarm();show("puzzle","in")}
+  setPicture(p.s,true);renderPath();renderDials();updateWarm();show("puzzle","in");
+  fails=0;lastMove=Date.now();offered=false;hideCoach();if(p.tut)setTimeout(()=>coach(`This is your word: <b>${p.s}</b>. Make <b>${p.t}</b>, one letter at a time. ${kbMode?"The glowing letter is picked. Now tap a new letter on the keyboard.":"Flick the glowing letter up or down."}`,nextDial()),700)}
+// coach + free help in the first 10 lanterns
+let fails=0,lastMove=Date.now(),offered=false;
+function nextDial(){const base=chain[chain.length-1];const d0=dist(base,P.t);const n=nbrs(base).find(x=>dist(x,P.t)===d0-1);return n?[...n].findIndex((c,k)=>c!==base[k]):-1}
+function coach(html,dial,btn){document.body.classList.toggle("kbmode",kbMode);$("#coachText").innerHTML=html;$("#coach").hidden=false;$("#meaning").style.opacity=0;$("#coachBtn").hidden=!btn;if(kbMode&&dial>=0){kbSel=dial;renderDials()}document.querySelectorAll(".dial").forEach((d,k)=>d.classList.toggle("guide",k===dial))}
+function hideCoach(){$("#coach").hidden=true;$("#meaning").style.opacity=1;document.querySelectorAll(".dial.guide").forEach(d=>d.classList.remove("guide"))}
+const freeHelp=()=>P&&!P.daily&&(P.tut||P.idx<10);
+function offerHelp(){if(offered||solvedFlag||!freeHelp()||P.tut)return;offered=true;coach("Stuck? Glim can show you which letter to change. It\u2019s free in your first 10 lanterns.",-1,true)}
+$("#coachBtn").onclick=()=>{const i=nextDial();if(i<0){coach("No route from here. Tap Undo to go back one step.",-1);return}coach("Change this glowing letter.",i);fails=0;lastMove=Date.now()};
+setInterval(()=>{if($("#puzzle").classList.contains("on")&&P&&!solvedFlag&&Date.now()-lastMove>20000)offerHelp()},1000);
 function word(){return cur.join("")}
 function letterSet(i){if(band==="adult")return A.split("");
   const base=chain[chain.length-1];const s=new Set([base[i]]);for(const c of A){const x=base.slice(0,i)+c+base.slice(i+1);if(c!==base[i]&&isWord(x))s.add(c)}
@@ -297,8 +351,11 @@ function spin(i,steps){if(solvedFlag)return;const base=chain[chain.length-1];
   renderDials();check(i)}
 function check(i){const w=word(),base=chain[chain.length-1];if(w===base){active=-1;renderDials();return}
   const dEl=$("#dials").children[i];
-  if(isWord(w)){dEl.classList.add("click");chime();setTimeout(()=>{chain.push(w);active=-1;setPicture(w);renderPath();renderDials();updateWarm();if(w===P.t)win()},180)}
-  else{dEl.classList.add("shrug");setTimeout(()=>dEl.classList.remove("shrug"),360)}}
+  if(isWord(w)){dEl.classList.add("click");chime();setTimeout(()=>{chain.push(w);active=-1;fails=0;lastMove=Date.now();offered=false;setPicture(w);renderPath();renderDials();updateWarm();if(w===P.t){hideCoach();win();return}
+      if(P.tut){const first=chain.length===2;coach(first?`Shabash! <b>${w}</b> is a real word, so it lights up and the picture changes. Every step must be a real word. Now change the glowing letter.`:`<b>${w}</b>! You are one step closer to <b>${P.t}</b>. Change the glowing letter.`,nextDial())}else hideCoach();
+      if(chain.length-1>P.par+1&&freeHelp())offerHelp()},180)}
+  else{dEl.classList.add("shrug");setTimeout(()=>dEl.classList.remove("shrug"),360);fails++;
+    if(P.tut)coach(`<b>${w}</b> is not a word. That\u2019s fine, just try another letter.`,nextDial());else if(fails>=3)offerHelp()}}
 function renderPath(){const p=$("#path");p.querySelectorAll(".stone").forEach(s=>s.remove());const H=p.clientHeight||220;const n=chain.length;
   chain.forEach((w,j)=>{const s=document.createElement("button");s.className="stone"+(j===n-1?" cur":"");const fromEnd=n-1-j;
     s.style.top=(H-56-fromEnd*44)+"px";s.style.left=(50+(j%2?14:-14))+"%";s.style.opacity=fromEnd>3?0:1-fromEnd*.18;s.innerHTML=`<span class="e">${D[w][0]}</span>${w}`;
@@ -310,10 +367,12 @@ function updateWarm(){const t=$("#target");if(!warm){t.style.boxShadow="none";t.
   const d=dist(chain[chain.length-1],P.t);const heat=d>=99?0:Math.max(0,1-d/4);t.style.boxShadow=`0 0 ${10+heat*40}px ${heat*10}px rgba(255,184,77,${.15+heat*.5})`;t.style.background=`rgba(255,184,77,${heat*.18})`}
 $("#undo").onclick=()=>{if(chain.length>1&&!solvedFlag){chain.pop();cur=[...chain[chain.length-1]];active=-1;setPicture(cur.join(""));renderPath();renderDials();updateWarm()}};
 let ty=null;$("#path").addEventListener("pointerdown",e=>ty=e.clientY);$("#path").addEventListener("pointerup",e=>{if(ty!==null&&e.clientY-ty>60)$("#undo").click();ty=null});
-$("#nudgeBtn").onclick=()=>{if(sparks<1){openSheet();return}const base=chain[chain.length-1];const d0=dist(base,P.t);
-  for(const n of nbrs(base))if(dist(n,P.t)===d0-1){const i=[...n].findIndex((c,k)=>c!==base[k]);setSparks(sparks-1);const el=$("#dials").children[i];el.classList.remove("nudge");void el.offsetWidth;el.classList.add("nudge");toast("Try turning this dial");return}};
+$("#nudgeBtn").onclick=()=>{if(sparks<cost("nudge")){openSheet();return}const base=chain[chain.length-1];const d0=dist(base,P.t);
+  for(const n of nbrs(base))if(dist(n,P.t)===d0-1){const i=[...n].findIndex((c,k)=>c!==base[k]);setSparks(sparks-cost("nudge"));const el=$("#dials").children[i];el.classList.remove("nudge");void el.offsetWidth;el.classList.add("nudge");toast("Try turning this dial");return}};
 $("#sparkBtn").onclick=()=>openSheet();
 function setSparks(n){sparks=n;$("#sparks").textContent=n}
+const cost=k=>band==="kid"?(k==="nudge"?0:1):(k==="nudge"?1:3);
+function hintLabels(){$("#nudgeBtn").textContent=cost("nudge")?"Nudge ✦1":"Nudge · free";$("#revealBtn").textContent="Reveal ✦"+cost("reveal")}
 function openSheet(){$("#sheet").classList.add("on")}
 $("#closeSheet").onclick=()=>$("#sheet").classList.remove("on");
 let adReward=true,doneCount=0;
@@ -321,21 +380,21 @@ function showAd(reward){adReward=reward;$("#adKind").textContent=reward?"Sample 
   const iv=setInterval(()=>{t--;if(t>0){c.textContent="Close in "+t}else{clearInterval(iv);c.disabled=false;c.textContent=adReward?"Close and get 2 sparks":"Close"}},1000)}
 $("#watchAd").onclick=()=>{showAd(true);$("#sheet").classList.remove("on")};
 $("#adClose").onclick=()=>{$("#ad").classList.remove("on");if(adReward){setSparks(sparks+2);toast("+2 sparks")}};
-$("#revealBtn").onclick=()=>{if(solvedFlag)return;if(sparks<3){openSheet();return}const base=chain[chain.length-1];const d0=dist(base,P.t);
-  const n=nbrs(base).find(x=>dist(x,P.t)===d0-1);if(!n){toast("No route from here. Try Undo.");return}setSparks(sparks-3);cur=[...n];active=-1;const i=[...n].findIndex((c,k)=>c!==base[k]);renderDials();check(i)};
+$("#revealBtn").onclick=()=>{if(solvedFlag)return;if(sparks<cost("reveal")){openSheet();return}const base=chain[chain.length-1];const d0=dist(base,P.t);
+  const n=nbrs(base).find(x=>dist(x,P.t)===d0-1);if(!n){toast("No route from here. Try Undo.");return}setSparks(sparks-cost("reveal"));cur=[...n];active=-1;const i=[...n].findIndex((c,k)=>c!==base[k]);renderDials();check(i)};
 // keyboard
 $("#kb").innerHTML=A.split("").map(c=>`<button data-k="${c}">${c}</button>`).join("");
 $("#kb").onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(kbSel<0){toast("Tap a letter in the word first");return}const base=chain[chain.length-1];cur=[...base];cur[kbSel]=k;active=kbSel;renderDials();check(kbSel)};
-function win(){solvedFlag=true;$("#sheet").classList.remove("on");const n=chain.length-1;const routes=shortestPaths(P.s,P.t);const best=routes[0]?routes[0].length-1:P.par;
-  const gold=n<=best&&routes.length===1,earn=n<=best?(gold?2:1):0;const stones=[...document.querySelectorAll(".stone")];stones.forEach((s,j)=>setTimeout(()=>s.classList.add("lit"),j*160));
-  setTimeout(()=>{$("#sTitle").textContent=n<=best?"Shabash! Bright lantern!":"Lantern lit!";
-    if(earn)setSparks(sparks+earn);$("#sRoutes").innerHTML=(earn?`<b>+${earn} spark${earn>1?"s":""}</b> for a ${gold?"gold":"bright"} lantern<br><br>`:"")+`You took <b>${n}</b> step${n>1?"s":""}. The shortest is <b>${best}</b>.<br>There ${routes.length>1?"are":"is"} <b>${routes.length}</b> shortest route${routes.length>1?"s":""}:<br>${routes.slice(0,3).map(r=>r.join(" → ")).join("<br>")}`;
+function win(){solvedFlag=true;if(P.tut)tutDone=true;$("#sheet").classList.remove("on");const n=chain.length-1;const routes=shortestPaths(P.s,P.t);const best=routes[0]?routes[0].length-1:P.par;
+  const gold=n<=best&&routes.length===1,earn=band==="kid"?(gold?3:n<=best?2:1):(n<=best?(gold?2:1):0);const stones=[...document.querySelectorAll(".stone")];stones.forEach((s,j)=>setTimeout(()=>s.classList.add("lit"),j*160));
+  setTimeout(()=>{$("#sTitle").textContent=P.tut?"You did it! First lantern lit!":(n<=best?"Shabash! Bright lantern!":"Lantern lit!");
+    if(earn)setSparks(sparks+earn);$("#sRoutes").innerHTML=(earn?`<b>+${earn} spark${earn>1?"s":""}</b> for a ${gold?"gold":n<=best?"bright":"lit"} lantern<br><br>`:"")+`You took <b>${n}</b> step${n>1?"s":""}. The shortest is <b>${best}</b>.<br>There ${routes.length>1?"are":"is"} <b>${routes.length}</b> shortest route${routes.length>1?"s":""}:<br>${routes.slice(0,3).map(r=>r.join(" → ")).join("<br>")}`;
     $("#solved").classList.add("on");
     if(P.idx!==undefined)solved[P.idx]=gold?"gold":"lit"},stones.length*160+300)}
 $("#sNext").onclick=()=>{$("#solved").classList.remove("on");doneCount++;if(band!=="kid"&&doneCount%3===0)setTimeout(()=>showAd(false),650);if(P.daily){renderSky();show("sky","out")}else{renderWorld();renderSky();show("world","out")}};
 // settings
 const sw=(id,fn)=>{$(id).onclick=()=>{if($(id).disabled){toast("Keyboard is for the adult band");return}const v=$(id).getAttribute("aria-checked")!=="true";$(id).setAttribute("aria-checked",v);fn(v)}};
-sw("#swWarm",v=>{warm=v;if(P)updateWarm()});sw("#swKb",v=>{kbMode=v});sw("#swSnd",v=>{sound=v});
+sw("#swWarm",v=>{warm=v;if(P)updateWarm()});sw("#swKb",v=>{kbMode=!v});sw("#swSnd",v=>{sound=v});
 $("#removeAds").onclick=()=>toast(band==="kid"?"A grown-up check comes first, then Google Play":"Google Play opens the purchase here");
 $("#gear").onclick=()=>$("#settings").classList.add("on");$("#closeSet").onclick=()=>$("#settings").classList.remove("on");
 // toast, sound, speech
