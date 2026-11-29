@@ -1,3 +1,2 @@
 # app-ads.txt for Letter Lantern
-# Replace pub-0000000000000000 with your AdMob publisher ID, then remove the # below.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-2206308686494288, DIRECT, f08c47fec0942fa0
