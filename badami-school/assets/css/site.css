@@ -1,0 +1,101 @@
+/* Site additions on top of the Alpha theme. Hand-written: not generated from assets/sass. */
+
+/* Cross-fade between pages. Browsers without support just load the page normally. */
+@view-transition {
+	navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+}
+
+/* Images keep their width/height ratio, so the space is reserved before they load. */
+.image img,
+.photo-grid img {
+	height: auto;
+	background-color: #ececec;
+}
+
+/* The theme styles text, password and email inputs only. */
+input[type="tel"],
+input[type="number"] {
+	-webkit-appearance: none;
+	-moz-appearance: textfield;
+	appearance: none;
+	background-color: #f8f8f8;
+	border: solid 1px #e5e5e5;
+	border-radius: 6px;
+	color: inherit;
+	display: block;
+	height: 3em;
+	outline: 0;
+	padding: 0 1em;
+	width: 100%;
+}
+
+input[type="tel"]:invalid,
+input[type="number"]:invalid {
+	box-shadow: none;
+}
+
+input[type="tel"]:focus,
+input[type="number"]:focus {
+	border-color: #e89980;
+	box-shadow: 0 0 0 2px #e89980;
+}
+
+/* Spam trap: people never see it, bots fill it in and Formspree drops the entry. */
+input.form-trap {
+	display: none;
+}
+
+/* AI Co-Pilot */
+.hidden {
+	display: none !important;
+}
+
+.ai-result {
+	background: #f9f9f9;
+	border-left: 4px solid #ed4933;
+	margin-top: 20px;
+	overflow-wrap: anywhere;
+	padding: 20px;
+	text-align: left;
+}
+
+.skeleton-line {
+	animation: skeleton-pulse 1.2s ease-in-out infinite;
+	background: #e2e2e2;
+	border-radius: 4px;
+	height: 1em;
+	margin-bottom: 0.9em;
+}
+
+.skeleton-line:last-child {
+	margin-bottom: 0;
+	width: 60%;
+}
+
+@keyframes skeleton-pulse {
+	50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skeleton-line {
+		animation: none;
+	}
+}
+
+/* The theme's display rules would otherwise win over the hidden attribute. */
+[hidden] {
+	display: none !important;
+}
+
+.photo-grid img {
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	margin-bottom: 15px;
+	width: 100%;
+}
