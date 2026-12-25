@@ -27,7 +27,7 @@ REQUIRED = {
     "/badami-school/": "Badami School",
     "/badami-school/index.html": "Badami School",
     "/badami-school/faculty.html": "Badami School",
-    "/badami-school/apply.html": "Admission Inquiry Form",
+    "/badami-school/apply.html": "Admissions - Badami School",
     "/badami-school/images/pic01.webp": None,
 }
 
