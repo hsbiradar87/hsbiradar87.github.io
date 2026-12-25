@@ -87,6 +87,8 @@ def check_files():
             target = file_for(url.path)
             if not target:
                 problems.append(f"{name}: broken link {link}")
+            elif url.path == "/badami-staff/index.html" and url.fragment:
+                continue  # Its script turns these into screens, so there is no element with that id.
             elif url.fragment and target.suffix == ".html" and unquote(url.fragment) not in parse(target).ids:
                 problems.append(f"{name}: no section for {link}")
         for image in page.images:
