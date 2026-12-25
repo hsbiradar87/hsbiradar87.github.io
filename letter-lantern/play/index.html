@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <title>Letter Lantern Playtest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=optional">
 <style>
 /* Layout: one phone-sized canvas; three zoom levels (Sky > World > Puzzle) swap by scale + fade. Single deliberate night look. */
 :root{
@@ -273,7 +273,7 @@ function shortestPaths(from,to){ // count shortest routes + list a couple
 // stars
 function stars(){const c=$("#stars"),p=$("#phone");c.width=p.clientWidth*2;c.height=p.clientHeight*2;const x=c.getContext("2d");x.scale(2,2);
   let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<90;i++){x.globalAlpha=.25+r()*.6;x.fillStyle="#fff";x.beginPath();x.arc(r()*p.clientWidth,r()*p.clientHeight*.8,r()*1.3+.2,0,7);x.fill()}}
-stars();addEventListener("resize",stars);
+let starsTimer;stars();addEventListener("resize",()=>{clearTimeout(starsTimer);starsTimer=setTimeout(stars,150)});
 
 // screens
 function show(id,dir){document.querySelectorAll(".screen").forEach(s=>{if(s.id===id){s.classList.remove("zoomed");s.classList.add("on")}else{if(s.classList.contains("on"))s.classList.toggle("zoomed",dir==="in");s.classList.remove("on")}})}
