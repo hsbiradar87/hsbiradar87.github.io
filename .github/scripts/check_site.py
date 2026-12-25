@@ -2,6 +2,7 @@
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -27,9 +28,16 @@ REQUIRED = {
     "/badami-school/": "Badami School",
     "/badami-school/index.html": "Badami School",
     "/badami-school/faculty.html": "Badami School",
-    "/badami-school/apply.html": "Admissions - Badami School",
+    "/badami-school/apply.html": 'data-form="enquiry"',
+    "/badami-school/careers.html": 'data-form="job"',
+    "/badami-school/assets/js/config.js": "yagscjgflummyxyuvhqc.supabase.co",
     "/badami-school/images/pic01.webp": None,
+    "/badami-staff/": "Vidya Launchpad Staff",
+    "/badami-staff/assets/js/app.js": "Staff Sign In",
 }
+
+# Pages taken down on purpose, which must stay down.
+REMOVED = ["/badami-school/transport.html", "/badami-school/invest.html"]
 
 SECRETS = re.compile(
     r"AIza[\w-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_\w{36}|github_pat_\w{22}|AKIA[0-9A-Z]{16}"
@@ -77,6 +85,8 @@ def check_files():
         elif text and text not in file.read_text(encoding="utf-8"):
             problems.append(f"{path} no longer contains {text!r}")
 
+    problems += [f"{path} is back" for path in REMOVED if file_for(path)]
+
     for file in sorted(ROOT.rglob("*.html")):
         name = file.relative_to(ROOT).as_posix()
         page = parse(file)
@@ -117,6 +127,18 @@ def check_live():
                 if attempt < 2:
                     time.sleep(10)
         print(f"{path}: {error or 'ok'}")
+        if error:
+            problems.append(f"{SITE}{path}: {error}")
+
+    for path in REMOVED:
+        try:
+            urllib.request.urlopen(SITE + path, timeout=15).close()
+            error = "is still online"
+        except urllib.error.HTTPError as e:
+            error = None if e.code == 404 else str(e)
+        except OSError as e:
+            error = str(e)
+        print(f"{path}: {error or 'gone, as expected'}")
         if error:
             problems.append(f"{SITE}{path}: {error}")
     return problems
