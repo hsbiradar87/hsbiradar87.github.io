@@ -10,7 +10,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 SITE = "https://hsbiradar87.github.io"
 ROOT = Path(__file__).resolve().parents[2]
 
-# Addresses used by Google Play and AdMob, each with text it must contain.
+# Addresses that must keep working, each with text it must contain (None: it only has to load).
+# Google Play and AdMob use the app pages and app-ads.txt.
 # Moving or removing one can get an app rejected or stop its ads.
 REQUIRED = {
     "/": "Letter Lantern",
@@ -23,6 +24,11 @@ REQUIRED = {
     "/nestdirect/": "NestDirect",
     "/nestdirect/privacy/": "Privacy",
     "/nestdirect/delete-account/": "Delete your account",
+    "/badami-school/": "Badami School",
+    "/badami-school/index.html": "Badami School",
+    "/badami-school/faculty.html": "Badami School",
+    "/badami-school/apply.html": "Admission Inquiry Form",
+    "/badami-school/images/pic01.webp": None,
 }
 
 SECRETS = re.compile(
@@ -68,7 +74,7 @@ def check_files():
         file = file_for(path)
         if not file:
             problems.append(f"{path} is missing")
-        elif text not in file.read_text(encoding="utf-8"):
+        elif text and text not in file.read_text(encoding="utf-8"):
             problems.append(f"{path} no longer contains {text!r}")
 
     for file in sorted(ROOT.rglob("*.html")):
@@ -101,8 +107,8 @@ def check_live():
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(SITE + path, timeout=15) as response:
-                    body = response.read().decode("utf-8")
-                error = None if text in body else f"no longer contains {text!r}"
+                    body = response.read().decode("utf-8", "replace")
+                error = None if not text or text in body else f"no longer contains {text!r}"
                 break
             except (OSError, ValueError) as e:
                 error = str(e)
