@@ -1,0 +1,9 @@
+/* Loaded after style.css by the Letter Lantern, Glim's Orbit and 404 pages. */
+nav a{display:inline-block;padding:6px 0}
+p,li{overflow-wrap:break-word}
+a:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+/* Fade between pages in browsers that support it; others navigate as normal. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+}
