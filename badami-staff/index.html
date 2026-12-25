@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Vidya Launchpad Staff</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Staff website of the school." />
+		<meta name="robots" content="noindex" />
+		<!-- This page is only an empty shell. Everything private comes from the database after signing in,
+		     so never write names, figures or plans in this file. -->
+		<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;1,300;1,400&amp;display=swap" />
+		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/site.css" />
+		<link rel="stylesheet" href="assets/css/staff.css" />
+	</head>
+	<body>
+		<header class="staff-header">
+			<a class="staff-name" href="#dashboard">Vidya Launchpad Staff</a>
+			<nav id="menu" aria-label="Staff menu"></nav>
+			<span id="person"></span>
+		</header>
+		<main id="view" class="container"><p>Loading...</p></main>
+		<div id="message" role="status"></div>
+		<noscript><p>The staff website needs JavaScript.</p></noscript>
+
+		<template id="co-pilot">
+			<section class="box">
+				<h3>Gemini API key</h3>
+				<p>Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> and paste it here. It stays in this browser tab and is forgotten when you close it. Do not type names or phone numbers of families into the AI.</p>
+				<input type="password" id="ai-key" placeholder="Paste your key" aria-label="Gemini API key" autocomplete="off" />
+			</section>
+			<section class="box">
+				<h3>Vendor message</h3>
+				<div class="row gtr-50 gtr-uniform">
+					<div class="col-6 col-12-mobilep">
+						<select id="ai-vendor-type" aria-label="Vendor">
+							<option value="furniture wholesaler in Hubli">Furniture Wholesaler</option>
+							<option value="book distributor in Belgaum">Book Distributor</option>
+							<option value="uniform manufacturer in Ilkal">Uniform Manufacturer</option>
+						</select>
+					</div>
+					<div class="col-6 col-12-mobilep"><input type="number" id="ai-qty" min="1" placeholder="Quantity (e.g., 50)" aria-label="Quantity" /></div>
+					<div class="col-12"><button class="button fit" id="btn-neg">Draft Message</button></div>
+				</div>
+			</section>
+			<section class="box">
+				<h3>Interview questions</h3>
+				<div class="row gtr-50 gtr-uniform">
+					<div class="col-12">
+						<select id="ai-role" aria-label="Role">
+							<option value="Nursery Teacher">Nursery Teacher (NTT)</option>
+							<option value="School Principal/Headmistress">Principal/Headmistress</option>
+							<option value="Ayah / Support Staff">Ayah / Helper</option>
+						</select>
+					</div>
+					<div class="col-12"><button class="button fit" id="btn-int">Generate Questions</button></div>
+				</div>
+			</section>
+			<section class="box">
+				<h3>Legal question</h3>
+				<div class="row gtr-50 gtr-uniform">
+					<div class="col-12"><textarea id="ai-legal-query" rows="3" placeholder="e.g. Do I need a 30-year lease for a standalone nursery?" aria-label="Legal question"></textarea></div>
+					<div class="col-12"><button class="button fit" id="btn-leg">Ask AI</button></div>
+				</div>
+			</section>
+			<section class="box hidden" id="ai-output-container">
+				<h3>AI answer</h3>
+				<p>AI can be wrong. Check legal answers with a lawyer or the education office.</p>
+				<div id="ai-output" class="ai-result" aria-live="polite"></div>
+				<button id="btn-clear" class="button alt small" style="margin-top: 15px;">Clear</button>
+			</section>
+		</template>
+
+		<script src="assets/js/config.js"></script>
+		<script src="assets/js/model.js"></script>
+		<script src="assets/js/vendor/supabase-2.121.0.min.js"></script>
+		<script src="assets/js/vendor/marked-18.4.4.min.js"></script>
+		<script src="assets/js/vendor/purify-3.5.2.min.js"></script>
+		<script src="assets/js/copilot.js"></script>
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>

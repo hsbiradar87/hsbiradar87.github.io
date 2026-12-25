@@ -4,7 +4,7 @@
 		<title>Careers - Badami School</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Openings for nursery teachers, ayahs and auto drivers at the Badami pre-primary school." />
+		<meta name="description" content="Teaching and support staff jobs at the Badami pre-primary school." />
 		<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,28 +20,11 @@
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
-								<li>
-									<a href="#" class="icon solid fa-angle-down">About Us</a>
-									<ul>
-										<li><a href="about.html">Our Team</a></li>
-										<li><a href="careers.html">Careers / Hiring</a></li>
-										<li><a href="invest.html">Sponsor a Child</a></li>
-									</ul>
-								</li>
-								<li>
-									<a href="#" class="icon solid fa-angle-down">Campus Life</a>
-									<ul>
-										<li><a href="parents.html">Why Choose Us?</a></li>
-										<li><a href="student-life.html">Student Life</a></li>
-										<li><a href="health.html">Health & Nutrition</a></li>
-										<li><a href="transport.html">Safe Transport</a></li>
-										<li><a href="gallery.html">Photo Gallery</a></li>
-										<li><a href="faq.html">FAQ</a></li>
-									</ul>
-								</li>
-								<li><a href="faculty.html">Our Staff</a></li>
+								<li><a href="about.html">About</a></li>
 								<li><a href="academics.html">Academics</a></li>
+								<li><a href="faculty.html">Our Staff</a></li>
 								<li><a href="noticeboard.html">Notices</a></li>
+								<li><a href="careers.html">Careers</a></li>
 								<li><a href="apply.html" class="button">Apply Now</a></li>
 							</ul>
 						</nav>
@@ -50,63 +33,52 @@
 			<section id="main" class="container medium">
 				<header>
 					<h2>Careers</h2>
-					<p>Join the team building a school for rural Badami.</p>
+					<p>Work with us in Badami.</p>
 				</header>
 				<div class="box">
 					<h3>Open Positions</h3>
-					
-					<div class="table-wrapper">
-						<table class="alt">
-							<thead>
-								<tr><th>Role</th><th>Requirements</th><th>Status</th></tr>
-							</thead>
-							<tbody>
-								<tr>
-									<td><b>Nursery Teacher</b></td>
-									<td>NTT Diploma or B.Ed. Fluent in Kannada & English.</td>
-									<td><b style="color: #2ecc71;">HIRING</b></td>
-								</tr>
-								<tr>
-									<td><b>Support Staff (Ayah)</b></td>
-									<td>Local resident, highly responsible, caring attitude.</td>
-									<td><b style="color: #2ecc71;">HIRING</b></td>
-								</tr>
-								<tr>
-									<td><b>Auto Driver (Contract)</b></td>
-									<td>Valid commercial license, background check required.</td>
-									<td><b style="color: #2ecc71;">HIRING</b></td>
-								</tr>
-							</tbody>
-						</table>
+					<div class="row">
+						<div class="col-6 col-12-mobilep">
+							<h4>Teaching</h4>
+							<p><b>Nursery / LKG Teacher</b><br />NTT diploma or B.Ed. Fluent in Kannada and English.</p>
+						</div>
+						<div class="col-6 col-12-mobilep">
+							<h4>Support Staff</h4>
+							<p><b>Ayah (Classroom Helper)</b><br />Lives nearby, responsible and caring.</p>
+							<p><b>Driver</b><br />Valid commercial license and a background check.</p>
+						</div>
 					</div>
-
 					<hr />
 
 					<h3>Submit Your Application</h3>
 					<p data-contact-missing="careersForm">Online applications will open here soon.</p>
-					<p data-contact="careersForm" hidden>Our HR department will review your details and call you for an interview.</p>
+					<p data-contact="careersForm" hidden>We will review your details and call you if there is a match.</p>
 					
-					<form data-contact="careersForm" method="POST" hidden>
+					<form data-form="job" data-contact="careersForm" method="POST" hidden>
 						<input type="text" name="_gotcha" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 						<input type="hidden" name="Form Type" value="Job Application">
 						
 						<div class="row gtr-50 gtr-uniform">
 							<div class="col-6 col-12-mobilep">
-								<input type="text" name="Applicant Name" placeholder="Your Full Name" aria-label="Your Full Name" required />
+								<input type="text" name="Applicant Name" maxlength="100" placeholder="Your Full Name" aria-label="Your Full Name" required />
 							</div>
 							<div class="col-6 col-12-mobilep">
-								<input type="tel" name="Phone Number" placeholder="Phone/WhatsApp Number" aria-label="Phone/WhatsApp Number" required />
+								<input type="tel" name="Phone Number" pattern="[0-9+\(\) \-]{7,20}" title="7 to 20 digits" maxlength="20" placeholder="Phone/WhatsApp Number" aria-label="Phone/WhatsApp Number" required />
 							</div>
 							<div class="col-12">
 								<select name="Applying For" required aria-label="Select the Role You Are Applying For">
 									<option value="">- Select the Role You Are Applying For -</option>
-									<option value="Nursery Teacher">Nursery / LKG Teacher</option>
-									<option value="Ayah / Support">Ayah / Support Staff</option>
-									<option value="Driver">Auto Driver Partner</option>
+									<optgroup label="Teaching">
+										<option value="Nursery Teacher">Nursery / LKG Teacher</option>
+									</optgroup>
+									<optgroup label="Support Staff">
+										<option value="Ayah / Support">Ayah (Classroom Helper)</option>
+										<option value="Driver">Driver</option>
+									</optgroup>
 								</select>
 							</div>
 							<div class="col-12">
-								<textarea name="Experience" placeholder="Briefly describe your past experience and qualifications..." aria-label="Briefly describe your past experience and qualifications..." rows="4"></textarea>
+								<textarea name="Experience" maxlength="2000" placeholder="Briefly describe your past experience and qualifications..." aria-label="Briefly describe your past experience and qualifications..." rows="4"></textarea>
 							</div>
 							<div class="col-12">
 								<ul class="actions special">
@@ -125,6 +97,6 @@
 				</ul>
 			</footer>
 			</div>
-		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script><script src="assets/js/contact-details.js"></script><script src="assets/js/forms.js"></script>
+		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script><script src="assets/js/config.js"></script><script src="assets/js/model.js"></script><script src="assets/js/contact-details.js"></script><script src="assets/js/live.js"></script><script src="assets/js/forms.js"></script>
 	</body>
 </html>

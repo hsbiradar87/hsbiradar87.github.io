@@ -21,28 +21,11 @@
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
-								<li>
-									<a href="#" class="icon solid fa-angle-down">About Us</a>
-									<ul>
-										<li><a href="about.html">Our Team</a></li>
-										<li><a href="careers.html">Careers / Hiring</a></li>
-										<li><a href="invest.html">Sponsor a Child</a></li>
-									</ul>
-								</li>
-								<li>
-									<a href="#" class="icon solid fa-angle-down">Campus Life</a>
-									<ul>
-										<li><a href="parents.html">Why Choose Us?</a></li>
-										<li><a href="student-life.html">Student Life</a></li>
-										<li><a href="health.html">Health & Nutrition</a></li>
-										<li><a href="transport.html">Safe Transport</a></li>
-										<li><a href="gallery.html">Photo Gallery</a></li>
-										<li><a href="faq.html">FAQ</a></li>
-									</ul>
-								</li>
-								<li><a href="faculty.html">Our Staff</a></li>
+								<li><a href="about.html">About</a></li>
 								<li><a href="academics.html">Academics</a></li>
+								<li><a href="faculty.html">Our Staff</a></li>
 								<li><a href="noticeboard.html">Notices</a></li>
+								<li><a href="careers.html">Careers</a></li>
 								<li><a href="apply.html" class="button">Apply Now</a></li>
 							</ul>
 						</nav>
@@ -54,7 +37,7 @@
 					<p>Add your child to the waitlist for Nursery, LKG or UKG.</p>
 				</header>
 				<div class="box">
-					<h3>Eligible Classes</h3>
+					<h3>Classes</h3>
 					<ul>
 						<li><b>Nursery:</b> Age 3+</li>
 						<li><b>LKG (Lower Kindergarten):</b> Age 4+</li>
@@ -63,8 +46,37 @@
 
 					<hr />
 					
-					<h3>Admission Inquiry Form</h3>
-					<p>Our online admission form is coming soon. Please check back in a few days.</p>
+					<h3>Join the Waitlist</h3>
+					<p data-contact-missing="enquiryForm">Our online admission form is coming soon. Please check back in a few days.</p>
+					<p data-contact="enquiryForm" hidden>Fill out the form below to add your child to the waitlist. Seats are limited to 20 children per class. We use these details only to contact you about admission and fees.</p>
+
+					<form data-form="enquiry" data-contact="enquiryForm" method="POST" hidden>
+						<input type="text" name="_gotcha" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+						<div class="row gtr-50 gtr-uniform">
+							<div class="col-6 col-12-mobilep">
+								<input type="text" name="Parent Name" maxlength="100" placeholder="Parent's Name" aria-label="Parent's Name" required />
+							</div>
+							<div class="col-6 col-12-mobilep">
+								<input type="tel" name="Phone Number" pattern="[0-9+\(\) \-]{7,20}" title="7 to 20 digits" maxlength="20" placeholder="WhatsApp Number" aria-label="WhatsApp Number" required />
+							</div>
+							<div class="col-6 col-12-mobilep">
+								<input type="text" name="Child Name" maxlength="100" placeholder="Child's Name" aria-label="Child's Name" required />
+							</div>
+							<div class="col-6 col-12-mobilep">
+								<select name="Class Required" required aria-label="Select Class">
+									<option value="">- Select Class -</option>
+									<option value="Nursery">Nursery (Age 3+)</option>
+									<option value="LKG">LKG (Age 4+)</option>
+									<option value="UKG">UKG (Age 5+)</option>
+								</select>
+							</div>
+							<div class="col-12">
+								<ul class="actions special">
+									<li><input type="submit" value="Submit Application" class="button primary" /></li>
+								</ul>
+							</div>
+						</div>
+					</form>
 
 					<hr data-contact="whatsapp" hidden />
 					
@@ -82,6 +94,6 @@
 				</ul>
 			</footer>
 			</div>
-		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script><script src="assets/js/contact-details.js"></script>
+		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script><script src="assets/js/config.js"></script><script src="assets/js/model.js"></script><script src="assets/js/contact-details.js"></script><script src="assets/js/live.js"></script><script src="assets/js/forms.js"></script>
 	</body>
 </html>
