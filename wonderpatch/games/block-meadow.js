@@ -38,6 +38,8 @@
       for (let x = 0; x < n; x++) { block(g, 1, x * s, 5 * s, s, 0, 0, [0, 1, 0, 1]); block(g, 2, x * s, 6 * s, s, 0, 0, [0, 1, 1, 1]); } const ox = Math.floor(w / s / 2) - 2, put = [[0, 4, 9], [1, 4, 9], [3, 4, 9], [0, 3, 9], [1, 3, 7], [3, 3, 9], [2, 3, 9], [0, 2, 10], [1, 2, 10], [2, 2, 10], [3, 2, 10], [1, 1, 10], [2, 1, 10]], k = hint ? Math.floor((t % 5) * 4) : 99;
       put.forEach(([x, y, m], i) => { if (i < k) block(g, m, (ox + x) * s, y * s, s); }); block(g, 12, (ox + 4.6) * s, 4 * s, s); WP.critter(g, 'rabbit', (ox - 0.8) * s, 4.55 * s, s * 0.4, { t }); if (hint) { const p = put[Math.min(k, put.length - 1)]; WP.hand(g, (ox + p[0] + 0.5) * s, (p[1] + 0.5) * s, s * 0.9); }
     },
+    /* Pictures for the home screen, drawn from each saved meadow. */
+    creations: (D) => [1, 2, 3].filter((n) => D.slots && D.slots[n] && unpack(D.slots[n])).map((n) => ({ name: `Meadow ${n}`, pick() { D.slot = n; }, remove() { delete D.slots[n]; }, draw(g, w, h) { const c = unpack(D.slots[n]), s = Math.max(w / W, h / H); g.fillStyle = D.night ? '#35406F' : C.sky; g.fillRect(0, 0, w, h); g.save(); g.translate((w - W * s) / 2, h - H * s); c.forEach((v, i) => { if (v) { const m = v > 20 ? 6 : v; block(g, m, (i % W) * s, ((i / W) | 0) * s, s + 0.4); } }); g.restore(); } })),
     create(api) {
       const D = api.data; if (!D.slots || typeof D.slots !== 'object') D.slots = {}; let slot = [1, 2, 3].includes(D.slot) ? D.slot : 1, cells, night = !!D.night, dusk = night ? 1 : 0;
       const open = () => { cells = (D.slots[slot] && unpack(D.slots[slot])) || start(slot); undo = []; redo = []; dirty = true; }; let undo = [], redo = [], dirty = false, saveT = 0;

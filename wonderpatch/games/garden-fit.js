@@ -84,7 +84,7 @@
           if (drag) { const q = tray[drag.i], [w, h] = size(q.p); q.p.forEach(([a, b]) => tile(g, drag.x + (a - w / 2) * S, drag.y + (b - h / 2) * S, S, q.c)); }
           fx.draw(g);
         },
-        debug: { get grid() { return grid; }, get tray() { return tray; }, plant, fits, room, NX, NY },
+        hint() { let best = null; tray.forEach((q, i) => { if (!q) return; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) if (fits(q.p, x, y)) { const t = grid.map((l) => [...l]); q.p.forEach(([a, b]) => { t[y + b][x + a] = 0; }); const [rs, cs] = lines(t); let v = (rs.length + cs.length) * 40 + y * 0.3; for (const [a, b] of q.p) for (const [c, d] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const l = grid[y + b + d]; if (!l || l[x + a + c] === undefined || l[x + a + c] >= 0) v++; } if (!best || v > best.v) best = { i, x, y, v }; } }); if (best) cur = { i: best.i, x: best.x, y: best.y }; return 'Plant the marked piece in the marked spot.'; }, debug: { get grid() { return grid; }, get tray() { return tray; }, plant, fits, room, NX, NY },
       };
     },
   });

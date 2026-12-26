@@ -66,7 +66,7 @@
           for (const c of B) { const wig = tip && tip.includes(c) ? 1 + Math.sin(api.t * 8) * 0.08 : sel === c ? 1.1 : 1; gem(g, c.k, bx + (c.x + 0.5) * S + c.dx, by + (c.y + 0.5) * S + c.dy, S * 0.96 * wig, c.sp, api.t); } g.restore();
           if (cur) { g.strokeStyle = C.sun; g.lineWidth = 6; g.beginPath(); rr(bx + cur.x * S + 3, by + cur.y * S + 3, S - 6, S - 6, 16)(g); g.stroke(); } fx.draw(g);
         },
-        debug: { hint, tryswap, get s() { return { busy, moves, goal, over, B }; } },
+        hint() { if (!busy) tip = hint(); return 'Swap the two flowers that wiggle.'; }, debug: { hint, tryswap, get s() { return { busy, moves, goal, over, B }; } },
       };
     },
   });
