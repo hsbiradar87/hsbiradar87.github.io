@@ -40,6 +40,9 @@ MOVED = {
     "/badami-staff/": "https://badami-school.github.io/app/",
 }
 
+# Every file this repository must hold, with its text. Each old page must name its new address.
+OWN_PAGES = {**REQUIRED, **{old: f'"{new}"' for old, new in MOVED.items()}}
+
 # Pages taken down on purpose, which must stay down.
 REMOVED = ["/badami-school/transport.html", "/badami-school/invest.html"]
 
@@ -86,7 +89,7 @@ def parse(file):
 
 def check_files():
     problems = []
-    for path, text in {**REQUIRED, **{old: f'"{new}"' for old, new in MOVED.items()}}.items():
+    for path, text in OWN_PAGES.items():
         file = file_for(path)
         if not file:
             problems.append(f"{path} is missing")
@@ -137,7 +140,7 @@ def check_school_database():
 
 def check_live():
     problems = []
-    pages = {SITE + path: text for path, text in REQUIRED.items()}
+    pages = {SITE + path: text for path, text in OWN_PAGES.items()}
     pages |= {new: "Badami School" for new in MOVED.values()}
     for address, text in pages.items():
         for attempt in range(3):
