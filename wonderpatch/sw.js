@@ -1,5 +1,5 @@
 /* Made by tools/build.mjs. Keeps every file on the device so the games work offline. */
-const CACHE = 'wonderpatch-dfc96a68b1c0';
+const CACHE = 'wonderpatch-0d5e93e5fd6f';
 const FILES = [
  "index.html",
  "privacy.html",
