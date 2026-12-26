@@ -11,7 +11,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 SITE = "https://hsbiradar87.github.io"
 ROOT = Path(__file__).resolve().parents[2]
 
-# Addresses that must keep working, each with text it must contain (None: it only has to load).
+# Addresses that must keep working, each with text it must contain.
 # Google Play and AdMob use the app pages and app-ads.txt.
 # Moving or removing one can get an app rejected or stop its ads.
 REQUIRED = {
@@ -25,19 +25,27 @@ REQUIRED = {
     "/nestdirect/": "NestDirect",
     "/nestdirect/privacy/": "Privacy",
     "/nestdirect/delete-account/": "Delete your account",
-    "/badami-school/": "Badami School",
-    "/badami-school/index.html": "Badami School",
-    "/badami-school/faculty.html": "Badami School",
-    "/badami-school/apply.html": 'data-form="enquiry"',
-    "/badami-school/careers.html": 'data-form="job"',
-    "/badami-school/assets/js/config.js": "yagscjgflummyxyuvhqc.supabase.co",
-    "/badami-school/images/pic01.webp": None,
-    "/badami-staff/": "Vidya Launchpad Staff",
-    "/badami-staff/assets/js/app.js": "Staff Sign In",
+}
+
+# The Badami School websites moved, and these old pages send visitors to the new ones.
+MOVED = {
+    "/badami-school/": "https://badami-school.github.io/",
+    "/badami-school/index.html": "https://badami-school.github.io/",
+    "/badami-school/about.html": "https://badami-school.github.io/about.html",
+    "/badami-school/academics.html": "https://badami-school.github.io/academics.html",
+    "/badami-school/faculty.html": "https://badami-school.github.io/faculty.html",
+    "/badami-school/noticeboard.html": "https://badami-school.github.io/noticeboard.html",
+    "/badami-school/careers.html": "https://badami-school.github.io/careers.html",
+    "/badami-school/apply.html": "https://badami-school.github.io/apply.html",
+    "/badami-staff/": "https://badami-school.github.io/app/",
 }
 
 # Pages taken down on purpose, which must stay down.
 REMOVED = ["/badami-school/transport.html", "/badami-school/invest.html"]
+
+# The Badami School website's database. The key is the publishable one, which that website also shows to every visitor.
+SCHOOL_DATABASE = "https://yagscjgflummyxyuvhqc.supabase.co"
+SCHOOL_KEY = "sb_publishable_k6ehhWg2hA-A86_DBYBXbQ_29BJ2PJt"
 
 SECRETS = re.compile(
     r"AIza[\w-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_\w{36}|github_pat_\w{22}|AKIA[0-9A-Z]{16}"
@@ -78,11 +86,11 @@ def parse(file):
 
 def check_files():
     problems = []
-    for path, text in REQUIRED.items():
+    for path, text in {**REQUIRED, **{old: f'"{new}"' for old, new in MOVED.items()}}.items():
         file = file_for(path)
         if not file:
             problems.append(f"{path} is missing")
-        elif text and text not in file.read_text(encoding="utf-8"):
+        elif text not in file.read_text(encoding="utf-8"):
             problems.append(f"{path} no longer contains {text!r}")
 
     problems += [f"{path} is back" for path in REMOVED if file_for(path)]
@@ -97,8 +105,6 @@ def check_files():
             target = file_for(url.path)
             if not target:
                 problems.append(f"{name}: broken link {link}")
-            elif url.path == "/badami-staff/index.html" and url.fragment:
-                continue  # Its script turns these into screens, so there is no element with that id.
             elif url.fragment and target.suffix == ".html" and unquote(url.fragment) not in parse(target).ids:
                 problems.append(f"{name}: no section for {link}")
         for image in page.images:
@@ -115,13 +121,8 @@ def check_files():
 
 def check_school_database():
     """Reads one public row. The daily read also stops the free database being paused for inactivity."""
-    config = (ROOT / "badami-school/assets/js/config.js").read_text(encoding="utf-8")
-    url = re.search(r"url: '(https://[^']+)'", config)
-    key = re.search(r"key: '([^']+)'", config)
-    if not url or not key:
-        return "no address or key in config.js"
     request = urllib.request.Request(
-        f"{url[1]}/rest/v1/settings?select=key&limit=1", headers={"apikey": key[1]}
+        f"{SCHOOL_DATABASE}/rest/v1/settings?select=key&limit=1", headers={"apikey": SCHOOL_KEY}
     )
     for attempt in range(3):
         try:
@@ -136,20 +137,22 @@ def check_school_database():
 
 def check_live():
     problems = []
-    for path, text in REQUIRED.items():
+    pages = {SITE + path: text for path, text in REQUIRED.items()}
+    pages |= {new: "Badami School" for new in MOVED.values()}
+    for address, text in pages.items():
         for attempt in range(3):
             try:
-                with urllib.request.urlopen(SITE + path, timeout=15) as response:
-                    body = response.read().decode("utf-8", "replace")
-                error = None if not text or text in body else f"no longer contains {text!r}"
+                with urllib.request.urlopen(address, timeout=15) as response:
+                    body = response.read().decode("utf-8")
+                error = None if text in body else f"no longer contains {text!r}"
                 break
             except (OSError, ValueError) as e:
                 error = str(e)
                 if attempt < 2:
                     time.sleep(10)
-        print(f"{path}: {error or 'ok'}")
+        print(f"{address}: {error or 'ok'}")
         if error:
-            problems.append(f"{SITE}{path}: {error}")
+            problems.append(f"{address}: {error}")
 
     for path in REMOVED:
         try:
