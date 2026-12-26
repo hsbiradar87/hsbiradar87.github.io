@@ -51,7 +51,7 @@
       ['puddle-pal', 'Puddle Pal', 'Care for a bog sprite', '#8CC58A'],
     ],
   };
-  const needs = { 'runaway-ruins': ['core/road.js'], 'tram-dash': ['core/road.js'], 'garden-crossword': ['core/words.js'], 'word-burrow': ['core/words.js'], 'clever-kitchen': ['core/words.js'] };
+  const needs = { 'sixer-storm': ['core/gl3d.js'], 'runaway-ruins': ['core/road.js', 'core/gl3d.js', 'core/run3d.js'], 'tram-dash': ['core/road.js', 'core/gl3d.js', 'core/run3d.js'], 'river-dash': ['core/gl3d.js', 'core/run3d.js'], 'garden-crossword': ['core/words.js'], 'word-burrow': ['core/words.js'], 'clever-kitchen': ['core/words.js'] };
   window.WP.catalog = {};
   for (const [group, games] of Object.entries(list)) for (const [id, name, line, color] of games) window.WP.catalog[id] = { id, name, line, color, group, needs: needs[id] || [] };
 })();

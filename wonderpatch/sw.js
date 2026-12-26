@@ -1,5 +1,5 @@
 /* Made by tools/build.mjs. Keeps every file on the device so the games work offline. */
-const CACHE = 'wonderpatch-0d5e93e5fd6f';
+const CACHE = 'wonderpatch-5334bdb95fcf';
 const FILES = [
  "index.html",
  "privacy.html",
@@ -10,6 +10,8 @@ const FILES = [
  "core/catalog.js",
  "core/store.js",
  "core/kit.js",
+ "core/gl3d.js",
+ "core/run3d.js",
  "core/road.js",
  "core/words.js",
  "games/bumpy-buggy.js",
