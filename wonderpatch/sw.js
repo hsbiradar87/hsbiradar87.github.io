@@ -1,5 +1,5 @@
 /* Made by tools/build.mjs. Keeps every file on the device so the games work offline. */
-const CACHE = 'wonderpatch-adb4299c89e8';
+const CACHE = 'wonderpatch-a72a897facb1';
 const FILES = [
  "index.html",
  "privacy.html",
@@ -19,6 +19,7 @@ const FILES = [
  "games/puddle-pal.js",
  "games/goal-garden.js",
  "games/hedge-heroes.js",
+ "games/sixer-storm.js",
  "core/shell.js",
  "app/",
  "app/index.html",
@@ -53,6 +54,9 @@ const FILES = [
  "play/hedge-heroes/",
  "play/hedge-heroes/index.html",
  "play/hedge-heroes/manifest.webmanifest",
+ "play/sixer-storm/",
+ "play/sixer-storm/index.html",
+ "play/sixer-storm/manifest.webmanifest",
  "icons/app-192.png",
  "icons/app-512.png",
  "icons/garden-fit-192.png",
@@ -74,7 +78,9 @@ const FILES = [
  "icons/goal-garden-192.png",
  "icons/goal-garden-512.png",
  "icons/hedge-heroes-192.png",
- "icons/hedge-heroes-512.png"
+ "icons/hedge-heroes-512.png",
+ "icons/sixer-storm-192.png",
+ "icons/sixer-storm-512.png"
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('wonderpatch-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

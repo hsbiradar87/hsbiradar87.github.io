@@ -11,6 +11,7 @@
     ['puddle-pal', 'Puddle Pal', 'Care for a bog sprite', '#8CC58A'],
     ['goal-garden', 'Goal Garden', 'Shoot, then save', '#3E8E5A'],
     ['hedge-heroes', 'Hedge Heroes', 'A giant pillow raid', '#B9783F'],
+    ['sixer-storm', 'Sixer Storm', 'Fearless 3D cricket', '#F5A623'],
   ];
   window.WP.catalog = {};
   for (const [id, name, line, color] of list) window.WP.catalog[id] = { id, name, line, color };
