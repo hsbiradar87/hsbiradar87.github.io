@@ -13,11 +13,12 @@
 		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
+		<link rel="stylesheet" href="assets/css/school.css" />
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
 					<header id="header">
-						<h1><a href="index.html">Vidya Launchpad</a></h1>
+						<h1><a href="index.html" data-edit="site.name" data-label="School name in the top bar">Vidya Launchpad</a></h1>
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
@@ -33,21 +34,21 @@
 
 			<section id="main" class="container medium">
 				<header>
-					<h2>Academics</h2>
-					<p>Learning through play, in Kannada and English.</p>
+					<h2 data-edit="academics.title" data-label="Heading">Academics</h2>
+					<p data-edit="academics.intro" data-label="Line under the heading">Learning through play, in Kannada and English.</p>
 				</header>
 				<div class="box">
-					<h3>How Children Will Learn</h3>
-					<ul>
+					<h3 data-edit="academics.learning-title" data-label="First heading">How Children Will Learn</h3>
+					<ul data-edit="academics.learning" data-label="Points">
 						<li><b>Two languages:</b> teachers explain in Kannada, so your child feels at home, and teach letters, numbers and rhymes in English.</li>
 						<li><b>Play first:</b> stories, blocks, puzzles and outdoor play instead of heavy books.</li>
 						<li><b>Small classes:</b> at most 20 children in each class.</li>
 					</ul>
 					<hr />
-					<h3>A Day at School</h3>
+					<h3 data-edit="academics.day-title" data-label="Timetable heading">A Day at School</h3>
 					<div class="table-wrapper">
 						<table class="alt">
-							<tbody>
+							<tbody data-edit="academics.day" data-label="Timetable">
 								<tr><td>9:30 AM</td><td>Welcome and circle time</td></tr>
 								<tr><td>10:00 AM</td><td>Language and rhymes</td></tr>
 								<tr><td>10:45 AM</td><td>Snack break</td></tr>
@@ -62,8 +63,9 @@
 			</section>
 
 			<footer id="footer">
+				<ul class="contact-list" data-live="contact" hidden></ul>
 				<ul class="copyright">
-					<li>&copy; Badami School Project.</li>
+					<li data-edit="site.copyright" data-label="Copyright line at the bottom">&copy; Badami School Project.</li>
 					<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
 				</ul>
 			</footer>
@@ -75,5 +77,10 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+		<script src="assets/js/config.js"></script>
+		<script src="assets/js/model.js"></script>
+		<script src="assets/js/content.js"></script>
+		<script src="assets/js/contact-details.js"></script>
+		<script src="assets/js/live.js"></script>
 	</body>
 </html>

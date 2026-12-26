@@ -17,7 +17,7 @@
 	<body class="is-preload">
 		<div id="page-wrapper">
 					<header id="header">
-						<h1><a href="index.html">Vidya Launchpad</a></h1>
+						<h1><a href="index.html" data-edit="site.name" data-label="School name in the top bar">Vidya Launchpad</a></h1>
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
@@ -33,19 +33,20 @@
 
 			<section id="main" class="container">
 				<header>
-					<h2>Our Staff</h2>
-					<p>The people who will teach and care for your child.</p>
+					<h2 data-edit="faculty.title" data-label="Heading">Our Staff</h2>
+					<p data-edit="faculty.intro" data-label="Line under the heading">The people who will teach and care for your child.</p>
 				</header>
 				<div class="box">
-					<p>We plan one trained teacher and one ayah (support staff) for every class of 20 children.</p>
+					<p data-edit="faculty.text" data-label="Text">We plan one trained teacher and one ayah (support staff) for every class of 20 children.</p>
 					<div class="staff-cards" data-live="staff" hidden></div>
-					<p data-until-staff>We will introduce each person here, with their photo and qualifications, before the school opens.</p>
+					<p data-until-staff data-edit="faculty.waiting" data-label="Text shown until the first staff profile is published">We will introduce each person here, with their photo and qualifications, before the school opens.</p>
 				</div>
 			</section>
 
 			<footer id="footer">
+				<ul class="contact-list" data-live="contact" hidden></ul>
 				<ul class="copyright">
-					<li>&copy; Badami School Project.</li>
+					<li data-edit="site.copyright" data-label="Copyright line at the bottom">&copy; Badami School Project.</li>
 					<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
 				</ul>
 			</footer>
@@ -56,6 +57,11 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script><script src="assets/js/config.js"></script><script src="assets/js/model.js"></script><script src="assets/js/live.js"></script>
+			<script src="assets/js/main.js"></script>
+		<script src="assets/js/config.js"></script>
+		<script src="assets/js/model.js"></script>
+		<script src="assets/js/content.js"></script>
+		<script src="assets/js/contact-details.js"></script>
+		<script src="assets/js/live.js"></script>
 	</body>
 </html>

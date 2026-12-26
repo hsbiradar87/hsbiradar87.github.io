@@ -38,21 +38,29 @@ window.SchoolModel = (function () {
 		return {
 			list: (table, query = '') => request(`/rest/v1/${table}?select=*${query}`),
 			add: (table, values) => write('POST', table, '', values),
+			// Adds the row, or replaces the one that has the same key.
+			put: (table, values) => request(`/rest/v1/${table}`, {
+				method: 'POST',
+				body: JSON.stringify(values),
+				headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal,resolution=merge-duplicates' }
+			}),
 			change: (table, column, value, values) => write('PATCH', table, `?${column}=eq.${encodeURIComponent(value)}`, values),
 			remove: (table, column, value) => write('DELETE', table, `?${column}=eq.${encodeURIComponent(value)}`),
 
 			publishedNotices: () => request('/rest/v1/notices?select=id,title,body,kind,notice_date&is_published=is.true&order=notice_date.desc,id.desc&limit=20'),
 			publishedStaff: () => request('/rest/v1/staff_members?select=id,full_name,job_title,qualification,experience,about,photo_path&is_published=is.true&order=sort_order,id&limit=100'),
+			openJobs: () => request('/rest/v1/job_openings?select=category,title,requirements&is_open=is.true&order=sort_order,id&limit=100'),
+			siteContent: () => request('/rest/v1/site_content?select=key,value,alt'),
 			async settings() {
 				const rows = await request('/rest/v1/settings?select=key,value');
 				return Object.fromEntries(rows.map((row) => [row.key, row.value]));
 			},
 
-			photoUrl: (path) => path ? `${url}/storage/v1/object/public/staff-photos/${encodeURIComponent(path)}` : '',
-			addPhoto: (path, blob) => request(`/storage/v1/object/staff-photos/${encodeURIComponent(path)}`, {
+			photoUrl: (path, folder = 'staff-photos') => path ? `${url}/storage/v1/object/public/${folder}/${encodeURIComponent(path)}` : '',
+			addPhoto: (path, blob, folder = 'staff-photos') => request(`/storage/v1/object/${folder}/${encodeURIComponent(path)}`, {
 				method: 'POST', body: blob, headers: { 'Content-Type': blob.type }
 			}),
-			removePhoto: (path) => request(`/storage/v1/object/staff-photos/${encodeURIComponent(path)}`, { method: 'DELETE' })
+			removePhoto: (path, folder = 'staff-photos') => request(`/storage/v1/object/${folder}/${encodeURIComponent(path)}`, { method: 'DELETE' })
 		};
 	}
 

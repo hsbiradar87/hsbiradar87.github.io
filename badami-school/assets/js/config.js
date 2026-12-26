@@ -6,3 +6,6 @@ window.SCHOOL_DATABASE = {
 	url: 'https://yagscjgflummyxyuvhqc.supabase.co',
 	key: 'sb_publishable_k6ehhWg2hA-A86_DBYBXbQ_29BJ2PJt'
 };
+
+// The address of the school website. The staff website's page editor reads the pages from here.
+window.SCHOOL_WEBSITE = 'https://hsbiradar87.github.io/badami-school/';

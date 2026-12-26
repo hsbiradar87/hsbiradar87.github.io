@@ -13,11 +13,12 @@
 		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
+		<link rel="stylesheet" href="assets/css/school.css" />
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
 					<header id="header">
-						<h1><a href="index.html">Vidya Launchpad</a></h1>
+						<h1><a href="index.html" data-edit="site.name" data-label="School name in the top bar">Vidya Launchpad</a></h1>
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
@@ -33,15 +34,15 @@
 
 			<section id="main" class="container medium">
 				<header>
-					<h2>About Our School</h2>
-					<p>A joyful pre-primary school for the children of Badami.</p>
+					<h2 data-edit="about.title" data-label="Heading">About Our School</h2>
+					<p data-edit="about.intro" data-label="Line under the heading">A joyful pre-primary school for the children of Badami.</p>
 				</header>
 				<div class="box">
-					<h3>Our Mission</h3>
-					<p>Every child deserves good English-medium education without travelling hours to a city. We want to offer it close to home, in a safe and happy place.</p>
+					<h3 data-edit="about.mission-title" data-label="First heading">Our Mission</h3>
+					<p data-edit="about.mission" data-label="First text">Every child deserves good English-medium education without travelling hours to a city. We want to offer it close to home, in a safe and happy place.</p>
 					<hr />
-					<h3>What We Are Planning</h3>
-					<ul>
+					<h3 data-edit="about.plans-title" data-label="Second heading">What We Are Planning</h3>
+					<ul data-edit="about.plans" data-label="Points">
 						<li><b>Safe:</b> a secure campus made for young children.</li>
 						<li><b>Clean:</b> child-sized washrooms, clean drinking water and good hygiene habits.</li>
 						<li><b>Caring:</b> trained teachers and support staff in every class.</li>
@@ -54,8 +55,9 @@
 			</section>
 
 			<footer id="footer">
+				<ul class="contact-list" data-live="contact" hidden></ul>
 				<ul class="copyright">
-					<li>&copy; Badami School Project.</li>
+					<li data-edit="site.copyright" data-label="Copyright line at the bottom">&copy; Badami School Project.</li>
 					<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
 				</ul>
 			</footer>
@@ -67,5 +69,10 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+		<script src="assets/js/config.js"></script>
+		<script src="assets/js/model.js"></script>
+		<script src="assets/js/content.js"></script>
+		<script src="assets/js/contact-details.js"></script>
+		<script src="assets/js/live.js"></script>
 	</body>
 </html>

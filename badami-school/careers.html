@@ -12,11 +12,12 @@
 		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/site.css" />
+		<link rel="stylesheet" href="assets/css/school.css" />
 	</head>
 	<body class="is-preload">
 		<div id="page-wrapper">
 					<header id="header">
-						<h1><a href="index.html">Vidya Launchpad</a></h1>
+						<h1><a href="index.html" data-edit="site.name" data-label="School name in the top bar">Vidya Launchpad</a></h1>
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
@@ -32,12 +33,12 @@
 
 			<section id="main" class="container medium">
 				<header>
-					<h2>Careers</h2>
-					<p>Work with us in Badami.</p>
+					<h2 data-edit="careers.title" data-label="Heading">Careers</h2>
+					<p data-edit="careers.intro" data-label="Line under the heading">Work with us in Badami.</p>
 				</header>
 				<div class="box">
-					<h3>Open Positions</h3>
-					<div class="row">
+					<h3 data-edit="careers.jobs-title" data-label="Jobs heading">Open Positions</h3>
+					<div class="row" data-live="jobs">
 						<div class="col-6 col-12-mobilep">
 							<h4>Teaching</h4>
 							<p><b>Nursery / LKG Teacher</b><br />NTT diploma or B.Ed. Fluent in Kannada and English.</p>
@@ -50,9 +51,9 @@
 					</div>
 					<hr />
 
-					<h3>Submit Your Application</h3>
+					<h3 data-edit="careers.form-title" data-label="Form heading">Submit Your Application</h3>
 					<p data-contact-missing="careersForm">Online applications will open here soon.</p>
-					<p data-contact="careersForm" hidden>We will review your details and call you if there is a match.</p>
+					<p data-contact="careersForm" data-edit="careers.form-text" data-label="Text above the form" hidden>We will review your details and call you if there is a match.</p>
 					
 					<form data-form="job" data-contact="careersForm" method="POST" hidden>
 						<input type="text" name="_gotcha" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -66,7 +67,7 @@
 								<input type="tel" name="Phone Number" pattern="[0-9+\(\) \-]{7,20}" title="7 to 20 digits" maxlength="20" placeholder="Phone/WhatsApp Number" aria-label="Phone/WhatsApp Number" required />
 							</div>
 							<div class="col-12">
-								<select name="Applying For" required aria-label="Select the Role You Are Applying For">
+								<select data-live="job-choices" name="Applying For" required aria-label="Select the Role You Are Applying For">
 									<option value="">- Select the Role You Are Applying For -</option>
 									<optgroup label="Teaching">
 										<option value="Nursery Teacher">Nursery / LKG Teacher</option>
@@ -91,12 +92,19 @@
 			</section>
 
 			<footer id="footer">
+				<ul class="contact-list" data-live="contact" hidden></ul>
 				<ul class="copyright">
-					<li>&copy; Badami School Project.</li>
+					<li data-edit="site.copyright" data-label="Copyright line at the bottom">&copy; Badami School Project.</li>
 					<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
 				</ul>
 			</footer>
 			</div>
-		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script><script src="assets/js/config.js"></script><script src="assets/js/model.js"></script><script src="assets/js/contact-details.js"></script><script src="assets/js/live.js"></script><script src="assets/js/forms.js"></script>
+		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script>
+		<script src="assets/js/config.js"></script>
+		<script src="assets/js/model.js"></script>
+		<script src="assets/js/content.js"></script>
+		<script src="assets/js/contact-details.js"></script>
+		<script src="assets/js/live.js"></script>
+		<script src="assets/js/forms.js"></script>
 	</body>
 </html>
