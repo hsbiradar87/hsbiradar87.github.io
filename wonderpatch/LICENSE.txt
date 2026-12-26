@@ -1,0 +1,4 @@
+The Wonderpatch games in this folder are not covered by this site's MIT license.
+Copyright 2026 hsbiradar87. All rights reserved.
+
+The Grandstander font is under the SIL Open Font License. See fonts/OFL.txt.
