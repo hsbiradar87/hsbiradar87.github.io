@@ -17,7 +17,7 @@ Public pages for the Letter Lantern Android app, served by GitHub Pages at https
 ## Checks
 
 - `python3 .github/scripts/check_site.py` checks the files: the pages Google Play links to exist, internal links work, images have a size and alt text, and no keys are committed. It runs on every pull request and on `main`.
-- `python3 .github/scripts/check_site.py --live` checks that those pages are up on the public site. It runs once a day.
+- `python3 .github/scripts/check_site.py --live` checks that those pages are up on the public site and that the school database answers. It runs once a day.
 - To undo a bad change, open the merged pull request on GitHub, choose **Revert**, and merge the new pull request. The site redeploys from `main`.
 
 Made with ❤️ in India by an independent developer.

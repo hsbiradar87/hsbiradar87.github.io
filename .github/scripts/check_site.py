@@ -113,6 +113,27 @@ def check_files():
     return problems
 
 
+def check_school_database():
+    """Reads one public row. The daily read also stops the free database being paused for inactivity."""
+    config = (ROOT / "badami-school/assets/js/config.js").read_text(encoding="utf-8")
+    url = re.search(r"url: '(https://[^']+)'", config)
+    key = re.search(r"key: '([^']+)'", config)
+    if not url or not key:
+        return "no address or key in config.js"
+    request = urllib.request.Request(
+        f"{url[1]}/rest/v1/settings?select=key&limit=1", headers={"apikey": key[1]}
+    )
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                return None if response.status == 200 else f"answered {response.status}"
+        except OSError as e:
+            error = str(e)
+            if attempt < 2:
+                time.sleep(10)
+    return error
+
+
 def check_live():
     problems = []
     for path, text in REQUIRED.items():
@@ -141,6 +162,11 @@ def check_live():
         print(f"{path}: {error or 'gone, as expected'}")
         if error:
             problems.append(f"{SITE}{path}: {error}")
+
+    error = check_school_database()
+    print(f"school database: {error or 'ok'}")
+    if error:
+        problems.append(f"school database: {error}")
     return problems
 
 

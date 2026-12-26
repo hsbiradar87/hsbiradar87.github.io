@@ -17,7 +17,7 @@
 		<div id="page-wrapper">
 			
 					<header id="header">
-						<h1><a href="index.html">Vidya Launchpad</a></h1>
+						<h1><a href="index.html" data-edit="site.name" data-label="School name in the top bar">Vidya Launchpad</a></h1>
 						<nav id="nav">
 							<ul>
 								<li><a href="index.html">Home</a></li>
@@ -33,8 +33,8 @@
 
 			<section id="main" class="container medium">
 				<header>
-					<h2>Notice Board</h2>
-					<p>News and events from the school.</p>
+					<h2 data-edit="noticeboard.title" data-label="Heading">Notice Board</h2>
+					<p data-edit="noticeboard.intro" data-label="Line under the heading">News and events from the school.</p>
 				</header>
 				<div class="box" data-live="notices" style="background: #f8fafc;">
 					
@@ -48,12 +48,18 @@
 			</section>
 
 			<footer id="footer">
+				<ul class="contact-list" data-live="contact" hidden></ul>
 				<ul class="copyright">
-					<li>&copy; Badami School Project.</li>
+					<li data-edit="site.copyright" data-label="Copyright line at the bottom">&copy; Badami School Project.</li>
 					<li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
 				</ul>
 			</footer>
 			</div>
-		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script><script src="assets/js/config.js"></script><script src="assets/js/model.js"></script><script src="assets/js/live.js"></script>
+		<script src="assets/js/jquery.min.js"></script><script src="assets/js/jquery.dropotron.min.js"></script><script src="assets/js/browser.min.js"></script><script src="assets/js/breakpoints.min.js"></script><script src="assets/js/util.js"></script><script src="assets/js/main.js"></script>
+		<script src="assets/js/config.js"></script>
+		<script src="assets/js/model.js"></script>
+		<script src="assets/js/content.js"></script>
+		<script src="assets/js/contact-details.js"></script>
+		<script src="assets/js/live.js"></script>
 	</body>
 </html>

@@ -14,11 +14,17 @@
 .staff-name { font-weight: 400; }
 #person { font-size: 0.85em; margin-left: auto; }
 
-#menu {
+.staff-header { justify-content: space-between; }
+#menu { flex-basis: 100%; }
+
+.menu-groups,
+.menu-screens {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 1em;
+	gap: 0 1.25em;
 }
+
+.menu-screens { border-top: solid 1px rgba(255, 255, 255, 0.2); margin-top: 0.35em; padding-top: 0.35em; }
 
 #menu a { border-bottom: solid 2px transparent; font-size: 0.9em; padding: 0.35em 0; }
 #menu a[aria-current] { border-bottom-color: #e89980; }
@@ -147,4 +153,17 @@ input[type="file"] {
 	#view > .button,
 	.narrow > header,
 	.narrow > p { margin-left: 1em; margin-right: 1em; }
+}
+
+.hint { color: #777; font-size: 0.85em; }
+#view .hint { margin: 0 0 0.75em; }
+.save-bar { background: #fff; border-top: solid 1px #e5e5e5; bottom: 0; padding: 1em 0; position: sticky; }
+.photo-preview { border-radius: 6px; display: block; height: auto; margin-bottom: 1em; max-width: min(24em, 100%); }
+.page-preview { border: solid 1px #e5e5e5; border-radius: 6px; height: 36em; width: 100%; }
+
+.receipt { max-width: 34em; }
+
+@media print {
+	.staff-header, #view > header, #message, button { display: none !important; }
+	#view { padding: 0; }
 }

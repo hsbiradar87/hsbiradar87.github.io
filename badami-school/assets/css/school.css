@@ -78,3 +78,11 @@
 
 .staff-card p { margin: 0 0 0.5em; }
 .staff-job { font-weight: 400; }
+
+.contact-list {
+	list-style: none;
+	margin: 0 0 1.5em;
+	padding: 0;
+}
+
+.contact-list li { padding: 0; }
