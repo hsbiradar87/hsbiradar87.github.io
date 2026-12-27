@@ -66,11 +66,15 @@
       const m = WP.catalog[id];
       const s = Object.hasOwn(p.games, id) ? p.games[id] : null, n = s ? s.bestStars : 0, open = WP.games[id].open;
       const b = el(`<button class="packet"><canvas aria-hidden="true"></canvas><b>${m.name}</b><span>${m.line}</span><div class="got" aria-label="${open ? '' : n + ' of 3 stars'}">${open ? '' : [1, 2, 3].map((i) => starSvg(i <= n)).join('')}</div></button>`);
-      const g = sizeCanvas(b.querySelector('canvas'), 240, 240); art(g, id, 240, 240, 1.2);
+      const g = sizeCanvas(b.querySelector('canvas'), 240, 240); card(g, id, 240);
       b.onclick = () => { sound.unlock(); sound.play('tap'); openGame(id); }; box.append(b); return b;
     }
   }
   function art(g, id, w, h, t, hint) { g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip(); WP.games[id].art(g, w, h, t, hint); g.restore(); }
+  /* The same picture made of solid pieces, or flat where that is not possible. */
+  function solid(g, id, w, h, t, hint) { try { if (WP.clay && WP.clay.show(g, id, w, h, t, (c) => WP.games[id].art(c, w, h, t, hint))) return; } catch (e) { console.error(e); WP.clay.hide(); g.globalAlpha = 1; } art(g, id, w, h, t, hint); }
+  /* The small pictures were made solid beforehand by tools/icons.mjs. */
+  function card(g, id, s) { art(g, id, s, s, 1.2); if (!WP.cards || !WP.cards[id]) return; const m = new Image(); m.onload = () => g.drawImage(m, 0, 0, s, s); m.src = WP.cards[id]; }
   function scene(ms) {
     const c = $('sky'), w = c.clientWidth, h = c.clientHeight, t = ms / 1000;
     if (w && !$('home').hidden) {
@@ -194,13 +198,13 @@
       <p class="keys">Keyboard: ${def.keys}</p>
       <div class="row mid">${host ? '' : cfg.game ? `<button class="icon" id="gr" aria-label="Grown-ups">${I.grown}</button>` : `<button class="icon" id="hm" aria-label="Home">${I.home}</button><button class="icon fav" id="fv" aria-label="Favourite" aria-pressed="${store.player().favs.includes(id)}">${I.heart}</button>`}${canTalk && !sound.quiet ? `<button class="icon" id="tk" aria-label="Read this aloud">${I.talk}</button>` : ''}${run ? '<button class="btn" id="new">New game</button><button class="btn go" id="on" data-first>Carry on</button>' : `<button class="btn go" id="go" data-first>${I.play} Go</button>`}</div>`, m.name, { esc: cfg.game ? null : goHome });
     const c = box.q('.demo'), gg = c.getContext('2d'), t0 = performance.now();
-    const loop = (n) => { art(gg, id, 640, 360, WP.reduced ? 1.2 : Math.max(0, n - t0) / 1000, true); if (!WP.reduced) sheetLoop = requestAnimationFrame(loop); }; loop(t0);
+    const loop = (n) => { solid(gg, id, 640, 360, WP.reduced ? 1.2 : Math.max(0, n - t0) / 1000, true); if (!WP.reduced) sheetLoop = requestAnimationFrame(loop); }; loop(t0);
     box.on('.nums button', (b) => { stageNo = +b.textContent; box.q('.nums').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
     box.on('#modes button', (b) => { mode = b.dataset.m; box.q('#modes').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
     box.on('#fv', (b) => { const f = store.player().favs, i = f.indexOf(id); if (i < 0) f.push(id); else f.splice(i, 1); b.setAttribute('aria-pressed', i < 0); store.save(); }); box.on('#hm', goHome); box.on('#gr', () => gate(grownups)); box.on('#tk', () => { if (sound.muted) WP.notice('Turn the sound on to hear this.'); else if (!sound.speak(m.name + '. ' + def.how.join(' '))) WP.notice('This browser cannot read aloud.'); });
     box.on('#go, #new', () => begin(id, { stage: stageNo, mode })); box.on('#on', () => begin(id, { stage: +s.data.run.stage || 1, mode: s.data.run.mode, run: s.data.run }));
   }
-  function backdrop(id) { const r = stage.getBoundingClientRect(), g = sizeCanvas(stage, r.width, r.height), k = Math.max(r.width, r.height); g.translate((r.width - k) / 2, (r.height - k) / 2); WP.games[id].art(g, k, k, 1.2); }
+  function backdrop(id) { const r = stage.getBoundingClientRect(), g = sizeCanvas(stage, r.width, r.height), k = Math.max(r.width, r.height); g.translate((r.width - k) / 2, (r.height - k) / 2); solid(g, id, k, k, 1.2); }
 
   function begin(id, o) {
     if (timeUp()) { rest(); return; }
@@ -223,6 +227,7 @@
     }
     fit();
     try { me.game = def.create(api); } catch (e) { console.error(e); s.data = def.levels ? { top: s.data.top } : {}; api.data = s.data; api.run = null; me.game = def.create(api); WP.notice('That save could not be opened, so a new game was started.'); }
+    me.clay = WP.clay ? WP.clay.open(id, def, api) : null;
     $('bulb').hidden = !me.game.hint; if (WP.ads) WP.ads.load();
     stage.setAttribute('aria-label', WP.catalog[id].name + '. ' + def.keys); stage.focus({ preventScroll: true });
     if (host) host.play(); me.last = performance.now(); me.raf = requestAnimationFrame(tick);
@@ -251,16 +256,16 @@
     const v = cur.def.view(r.width, ah), k = Math.min(r.width / v.w, ah / v.h), a = cur.api;
     cur.k = k * d; cur.ox = ((r.width - v.w * k) / 2) * d; cur.oy = (top + (ah - v.h * k) / 2) * d; cur.css = k;
     a.W = v.w; a.H = v.h; a.wide = r.width > ah; a.view = { l: -cur.ox / cur.k, t: -cur.oy / cur.k, r: (stage.width - cur.ox) / cur.k, b: (stage.height - cur.oy) / cur.k };
-    if (cur.game && cur.game.resize) cur.game.resize();
+    a.fresh = true; if (cur.game && cur.game.resize) cur.game.resize();
   }
   /* Games always move in equal steps, so they play the same on 60, 120 and 165 Hz screens. */
   const STEP = 1 / 120;
   function step(dt) { const m = cur; m.time += dt; m.api.t = m.time; m.game.update(dt); }
-  function render() { const m = cur; g2.setTransform(m.k, 0, 0, m.k, m.ox, m.oy); m.game.draw(g2); }
+  function render() { const m = cur; g2.setTransform(m.k, 0, 0, m.k, m.ox, m.oy); if (m.clay) { try { if (m.clay.draw(g2, m.game)) return; } catch (e) { console.error(e); m.clay.free(); m.clay = null; g2.setTransform(m.k, 0, 0, m.k, m.ox, m.oy); g2.globalAlpha = 1; } } m.game.draw(g2); }
   function tick(now) { const m = cur; if (!m) return; const dt = clamp((now - m.last) / 1000, 0, 0.05); m.last = now; if (!m.paused && !m.over && !host) { m.spent = (m.spent || 0) + dt; if (m.spent > 5) { store.played(m.id, m.spent); m.spent = 0; if (m.def.open && store.left() < -120) { rest(); return; } if (!m.told && timeUp()) { m.told = true; WP.notice(m.def.open ? 'Two more minutes, then it is time for a rest.' : 'Time is nearly up. Finish this round first.'); } } } if (!m.paused) { m.owed = (m.owed || 0) + dt; while (m.owed >= STEP && cur === m && !m.paused) { m.owed -= STEP; step(STEP); } if (cur === m) render(); } if (cur === m) m.raf = requestAnimationFrame(tick); }
   function saveNow() { if (cur && cur.def.open && cur.game.save) cur.game.save(); if (cur && !cur.over && cur.game.getState) { const st = cur.game.getState(); if (st) cur.api.keep(st); } }
   function letGo() { if (!cur) return; for (const k of [...cur.keys]) press(k, false); if (cur.touches.size && cur.game.cancel) cur.game.cancel(); cur.touches.clear(); $('pad').querySelectorAll('.on').forEach((b) => b.classList.remove('on')); }
-  function stopGame() { if (!cur) return; $('note').hidden = true; $('bulb').hidden = true; if (cur.spent) { store.played(cur.id, cur.spent); store.save(); } saveNow(); cancelAnimationFrame(cur.raf); if (cur.game.destroy) cur.game.destroy(); cur = null; }
+  function stopGame() { if (WP.clay) WP.clay.hide(); if (!cur) return; $('note').hidden = true; $('bulb').hidden = true; if (cur.spent) { store.played(cur.id, cur.spent); store.save(); } saveNow(); cancelAnimationFrame(cur.raf); if (cur.game.destroy) cur.game.destroy(); if (cur.clay) cur.clay.free(); cur = null; }
   function pause(fromHost) {
     if (!cur || cur.over || cur.paused) return; letGo(); cur.paused = true; saveNow(); if (host && fromHost !== true) host.stop(); const { id, o, def } = cur;
     const go = () => { closeSheet(); if (cur) { cur.paused = false; cur.last = performance.now(); if (host) host.play(); stage.focus({ preventScroll: true }); } };

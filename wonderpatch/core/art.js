@@ -44,6 +44,7 @@
 
   /* paper(): one sheet of cut paper. The path is drawn twice: a soft offset shadow, then the sheet. */
   function paper(g, path, fill, lift = 4) {
+    if (g.clay) { g.fillStyle = fill; g.beginPath(); path(g); g.solid(g.subs, lift); return; }                       // clay.js throws real shadows
     if (lift > 0) {
       g.save(); g.translate(lift * 0.35, lift);
       g.fillStyle = 'rgba(51,41,31,.2)'; g.beginPath(); path(g); g.fill(); g.restore();
@@ -85,9 +86,11 @@
     g.lineTo(r + 24, bottom); g.closePath(); g.fill();
   }
   function cloud(g, x, y, s, fill = '#FFFDF6') {
+    if (g.clay) { g.puffs(x, y, s, fill); return; }
     paper(g, (p) => { circ(x - s * 0.55, y, s * 0.34)(p); circ(x, y - s * 0.16, s * 0.48)(p); circ(x + s * 0.55, y, s * 0.36)(p); p.roundRect(x - s * 0.85, y, s * 1.7, s * 0.34, s * 0.17); }, fill, 4);
   }
   function flower(g, x, y, r, color, n = 5, mid = C.sun, rot = 0) {
+    if (g.clay) { g.bloom(x, y, r, color, n, mid, rot); return; }
     g.fillStyle = color; g.beginPath();
     for (let i = 0; i < n; i++) { const a = rot + (i / n) * TAU; oval(x + Math.cos(a) * r * 0.58, y + Math.sin(a) * r * 0.58, r * 0.46, r * 0.34, a)(g); }
     g.fill(); g.fillStyle = mid; g.beginPath(); circ(x, y, r * 0.3)(g); g.fill();
@@ -109,6 +112,7 @@
     owl: { fur: '#7B6BA8', face: '#D9CFF0', ear: 'point', beak: '#F5A623' },
   };
   function critter(g, kind, x, y, r, o = {}) {
+    if (g.clay) { g.head(kind, x, y, r, o); return; }
     const k = CAST[kind], blink = o.blink || (o.t !== undefined && (o.t + r) % 3.4 < 0.12), mood = o.mood || 'happy';
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale((o.flip ? -1 : 1) * (o.sx || 1), o.sy || 1);
     const F = (path, c) => { g.fillStyle = c; g.beginPath(); path(g); g.fill(); };
