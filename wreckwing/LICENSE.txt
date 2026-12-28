@@ -1,0 +1,5 @@
+Wreckwing, the game in this folder, is not covered by this site's MIT license.
+Copyright 2026 hsbiradar87. All rights reserved.
+
+The Chakra Petch font is under the SIL Open Font License. See FONT-LICENSE.txt.
+three.js is under the MIT license. See game.js.LEGAL.txt.
