@@ -26,6 +26,7 @@ REQUIRED = {
     "/tidebrawl/privacy/": "Privacy Policy",
     "/oldietechplay/": "OldieTechPlay",
     "/oldietechplay/privacy/": "Privacy Policy",
+    "/emberwake/privacy/": "Ember Vanguard",
     "/nestdirect/": "NestDirect",
     "/nestdirect/privacy/": "Privacy",
     "/nestdirect/delete-account/": "Delete your account",
