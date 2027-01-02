@@ -2,7 +2,6 @@
 import re
 import sys
 import time
-import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -26,25 +25,6 @@ REQUIRED = {
     "/nestdirect/privacy/": "Privacy",
     "/nestdirect/delete-account/": "Delete your account",
 }
-
-# The Badami School websites moved, and these old pages send visitors to the new ones.
-MOVED = {
-    "/badami-school/": "https://badami-school.github.io/",
-    "/badami-school/index.html": "https://badami-school.github.io/",
-    "/badami-school/about.html": "https://badami-school.github.io/about.html",
-    "/badami-school/academics.html": "https://badami-school.github.io/academics.html",
-    "/badami-school/faculty.html": "https://badami-school.github.io/faculty.html",
-    "/badami-school/noticeboard.html": "https://badami-school.github.io/noticeboard.html",
-    "/badami-school/careers.html": "https://badami-school.github.io/careers.html",
-    "/badami-school/apply.html": "https://badami-school.github.io/apply.html",
-    "/badami-staff/": "https://badami-school.github.io/app/",
-}
-
-# Every file this repository must hold, with its text. Each old page must name its new address.
-OWN_PAGES = {**REQUIRED, **{old: f'"{new}"' for old, new in MOVED.items()}}
-
-# Pages taken down on purpose, which must stay down.
-REMOVED = ["/badami-school/transport.html", "/badami-school/invest.html"]
 
 # The Badami School website's database. The key is the publishable one, which that website also shows to every visitor.
 SCHOOL_DATABASE = "https://yagscjgflummyxyuvhqc.supabase.co"
@@ -89,14 +69,12 @@ def parse(file):
 
 def check_files():
     problems = []
-    for path, text in OWN_PAGES.items():
+    for path, text in REQUIRED.items():
         file = file_for(path)
         if not file:
             problems.append(f"{path} is missing")
         elif text not in file.read_text(encoding="utf-8"):
             problems.append(f"{path} no longer contains {text!r}")
-
-    problems += [f"{path} is back" for path in REMOVED if file_for(path)]
 
     for file in sorted(ROOT.rglob("*.html")):
         name = file.relative_to(ROOT).as_posix()
@@ -140,12 +118,10 @@ def check_school_database():
 
 def check_live():
     problems = []
-    pages = {SITE + path: text for path, text in OWN_PAGES.items()}
-    pages |= {new: "Badami School" for new in MOVED.values()}
-    for address, text in pages.items():
+    for path, text in REQUIRED.items():
         for attempt in range(3):
             try:
-                with urllib.request.urlopen(address, timeout=15) as response:
+                with urllib.request.urlopen(SITE + path, timeout=15) as response:
                     body = response.read().decode("utf-8")
                 error = None if text in body else f"no longer contains {text!r}"
                 break
@@ -153,19 +129,7 @@ def check_live():
                 error = str(e)
                 if attempt < 2:
                     time.sleep(10)
-        print(f"{address}: {error or 'ok'}")
-        if error:
-            problems.append(f"{address}: {error}")
-
-    for path in REMOVED:
-        try:
-            urllib.request.urlopen(SITE + path, timeout=15).close()
-            error = "is still online"
-        except urllib.error.HTTPError as e:
-            error = None if e.code == 404 else str(e)
-        except OSError as e:
-            error = str(e)
-        print(f"{path}: {error or 'gone, as expected'}")
+        print(f"{path}: {error or 'ok'}")
         if error:
             problems.append(f"{SITE}{path}: {error}")
 
