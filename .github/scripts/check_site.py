@@ -16,14 +16,33 @@ ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = {
     "/": "Letter Lantern",
     "/app-ads.txt": "google.com, pub-2206308686494288, DIRECT, f08c47fec0942fa0",
+    "/letter-lantern/": "Letter Lantern",
     "/letter-lantern/privacy/": "Privacy Policy",
     "/letter-lantern/terms/": "Terms of Use",
     "/letter-lantern/support/": "Support",
     "/glims-orbit/": "Glim's Orbit",
     "/glims-orbit/privacy/": "Privacy Policy",
+    "/tidebrawl/": "Tidebrawl",
+    "/tidebrawl/privacy/": "Privacy Policy",
+    "/oldietechplay/": "OldieTechPlay",
+    "/oldietechplay/privacy/": "Privacy Policy",
     "/nestdirect/": "NestDirect",
     "/nestdirect/privacy/": "Privacy",
     "/nestdirect/delete-account/": "Delete your account",
+    "/wonderpatch/app/": "Wonderpatch",
+    "/wonderpatch/privacy.html": "privacy policy",
+    "/wreckwing/": "Wreckwing",
+}
+
+# Pages on this address that other repositories publish. Only --live can check them.
+OTHER_REPOSITORIES = {
+    "/Photo-tidy/": "Photo Tidy",
+    "/Photo-tidy/privacy.html": "rivacy",
+    "/Photo-tidy/terms.html": "erms",
+    "/Photo-tidy/support.html": "upport",
+    "/Photo-tidy/data-deletion.html": "elet",
+    "/humanai-concierge/": "HumanAI Concierge",
+    "/status/": "<html",
 }
 
 # The Badami School website's database. The key is the publishable one, which that website also shows to every visitor.
@@ -83,6 +102,8 @@ def check_files():
             url = urlsplit(urljoin(f"{SITE}/{name}", link))
             if f"{url.scheme}://{url.netloc}" != SITE:
                 continue
+            if url.path in OTHER_REPOSITORIES:
+                continue
             target = file_for(url.path)
             if not target:
                 problems.append(f"{name}: broken link {link}")
@@ -118,7 +139,7 @@ def check_school_database():
 
 def check_live():
     problems = []
-    for path, text in REQUIRED.items():
+    for path, text in {**REQUIRED, **OTHER_REPOSITORIES}.items():
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(SITE + path, timeout=15) as response:
