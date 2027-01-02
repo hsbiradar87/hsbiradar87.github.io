@@ -12,6 +12,8 @@ Public pages for the Letter Lantern Android app, served by GitHub Pages at https
 | Credits | https://hsbiradar87.github.io/letter-lantern/credits/ |
 | Glim's Orbit home | https://hsbiradar87.github.io/glims-orbit/ |
 | Glim's Orbit privacy policy | https://hsbiradar87.github.io/glims-orbit/privacy/ |
+| OldieTechPlay home | https://hsbiradar87.github.io/oldietechplay/ |
+| OldieTechPlay privacy policy | https://hsbiradar87.github.io/oldietechplay/privacy/ |
 | Wreckwing (game, built from the private crazygames-games repo) | https://hsbiradar87.github.io/wreckwing/ |
 | app-ads.txt | https://hsbiradar87.github.io/app-ads.txt |
 
